@@ -22,3 +22,11 @@ if awk -v p="$pct" -v th="$threshold" 'BEGIN { exit !(p > th) }'; then too_high=
 # Otherwise:             print   OK: <pct>% 5xx (<bad> of <total>), threshold <threshold>%
 #                        and exit 0
 # Shape:   if [ "$too_high" = true ]; then ... ; else ... ; fi
+
+if [ "$too_high" = true ]; then
+    echo "ALERT: ${pct}% of requests failed with 5xx ($bad of $total), threshold ${threshold}%"
+    exit 1
+else
+    echo "OK: ${pct}% 5xx ($bad of $total), threshold ${threshold}%"
+    exit 0
+fi
